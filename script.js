@@ -386,10 +386,10 @@ function finishTrial(matched, skipped = false) {
     const required = itemMoveRequirements[currentItem];
     const passed = !skipped && matched && moveCount === required && !violationInAttempt;
 
-    // เวลานับจากแสดงภาพ: เริ่มย้าย = หยิบลูกแรก / เสร็จ = ย้ายครั้งสุดท้ายเสร็จ
+    // เวลา: เริ่มย้าย = วินาทีที่ผ่านไปก่อนหยิบลูกแรก (วางแผน) / เสร็จ = นับจากหยิบลูกแรกจนย้ายครั้งสุดท้ายเสร็จ
     const planning = firstMoveTime === null ? null : planningTime;
     const execution = lastMoveTime === null ? null : (lastMoveTime - firstMoveTime) / 1000;
-    const finish = lastMoveTime === null ? null : (lastMoveTime - targetShownTime) / 1000;
+    const finish = lastMoveTime === null ? null : (lastMoveTime - firstMoveTime) / 1000;
     $("planningDisplay").textContent = planning === null ? "-" : planning.toFixed(2);
     $("executionDisplay").textContent = execution === null ? "-" : execution.toFixed(2);
 
