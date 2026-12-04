@@ -1,0 +1,242 @@
+/* ===== Tower of London - ธีมสำหรับนักเรียน ป.3 ===== */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+    font-family: "Mali", "Leelawadee UI", "Thonburi", sans-serif;
+    background: #e3f3ff;
+    margin: 0;
+    padding: 16px;
+    color: #2d3a5a;
+    line-height: 1.5;
+}
+.container { max-width: 1120px; margin: auto; text-align: center; }
+h1 { color: #3b4a8c; margin: 8px 0; font-size: 32px; }
+h2 {
+    display: inline-block;
+    margin: 0 0 12px;
+    padding: 4px 22px;
+    font-size: 21px;
+    background: #fff1b8;
+    border-radius: 99px;
+}
+.panel {
+    background: #fff;
+    padding: 20px;
+    margin: 16px auto;
+    border: 3px solid #cfe4fb;
+    border-radius: 26px;
+    box-shadow: 0 6px 0 #c5ddf5;
+}
+
+/* ---------- ปุ่มและช่องกรอก ---------- */
+button, input, select { font-family: inherit; font-size: 17px; }
+button {
+    background: #4f6fe0;
+    color: #fff;
+    font-weight: 700;
+    border: none;
+    padding: 12px 28px;
+    margin: 8px;
+    border-radius: 99px;
+    box-shadow: 0 4px 0 #33489c;
+    cursor: pointer;
+}
+button:active { transform: translateY(3px); box-shadow: 0 1px 0 #33489c; }
+.secondary { background: #687792; box-shadow: 0 4px 0 #47536b; }
+input, select {
+    width: 100%;
+    padding: 10px 14px;
+    margin: 4px 0 12px;
+    border: 2px solid #c9d8ee;
+    border-radius: 14px;
+    background: #fbfdff;
+    color: inherit;
+}
+input:focus, select:focus { outline: 3px solid #ffd45c; border-color: #ffd45c; }
+
+/* ---------- หน้าเข้าสู่ระบบ ---------- */
+#loginScreen .panel { max-width: 580px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px; text-align: left; }
+.form-grid label:first-child { grid-column: 1 / -1; }
+.error { color: #c62828; min-height: 24px; margin: 0; font-weight: 700; }
+
+/* ---------- หน้าทดสอบ ---------- */
+.info { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; }
+.info span {
+    background: #fff;
+    border: 3px solid #cfe4fb;
+    border-radius: 99px;
+    padding: 6px 26px;
+    font-size: 20px;
+    font-weight: 700;
+}
+.info span:last-child { background: #fff1b8; border-color: #ffd45c; }
+.info b { font-size: 28px; color: #3b4a8c; margin-left: 6px; }
+
+.play-area { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+.play-area .panel { margin: 0; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+.target-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 420px;
+    object-fit: contain;
+    margin: auto;
+    border-radius: 16px;
+}
+.help { margin: 0 0 10px; font-size: 17px; }
+#testScreen h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.board {
+    width: 100%;
+    margin-top: auto;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 8px;
+    padding: 24px 8px 0;
+    background: #f4faff;
+    border-bottom: 22px solid #c98f5a;
+    border-radius: 18px;
+}
+.peg-area {
+    flex: 1;
+    max-width: 150px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+/* ป้ายชื่อเสาอยู่เหนือเสาแต่ละต้น */
+.peg-label { font-size: 14px; font-weight: 700; margin-bottom: 14px; }
+
+.peg {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    cursor: pointer;
+    border-radius: 18px 18px 0 0;
+    user-select: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+.peg::before {            /* แกนเสาไม้ */
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: calc(50% - 9px);
+    width: 18px;
+    height: 100%;
+    background: #e0ae76;
+    border: 3px solid #b57c47;
+    border-bottom: 0;
+    border-radius: 12px 12px 0 0;
+}
+@media (hover: hover) { .peg:hover { background: #e6f2ff; } }
+
+/* ความสูงแกนตามจำนวนลูกบอลที่ใส่ได้ */
+.tall   { height: 230px; }
+.medium { height: 158px; }
+.short  { height: 86px; }
+
+.ball {
+    position: relative;
+    z-index: 1;
+    width: 72px;
+    height: 72px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 3px solid #00000033;
+}
+.red   { background: radial-gradient(circle at 32% 28%, #ff9a94, #e53935 55%); }
+.green { background: radial-gradient(circle at 32% 28%, #86dc9c, #239b4b 55%); }
+.blue  { background: radial-gradient(circle at 32% 28%, #8ec4ff, #2271d1 55%); }
+
+/* ลูกบอลที่หยิบอยู่: ลอยขึ้นและมีวงสีเหลือง */
+.ball.selected { transform: translateY(-14px); outline: 6px solid #ffc928; }
+
+#message {
+    min-height: 54px;
+    width: 100%;
+    margin: 14px 0 0;
+    padding: 12px;
+    background: #fff7d6;
+    border-radius: 16px;
+    font-size: 19px;
+    font-weight: 700;
+    color: #3b4a8c;
+}
+
+.student-next { width: 100%; min-height: 54px; margin: 14px 0 0; font-size: 24px; }
+
+/* ---------- หน้าสรุปผล ---------- */
+.score-row { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 20px; }
+.score-row > div { flex: 1 1 200px; padding: 12px; background: #f1f7ff; border-radius: 18px; }
+.score-row strong { display: block; font-size: 38px; color: #4f6fe0; }
+.table-wrap { overflow-x: auto; }
+.summary-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.summary-table th, .summary-table td { border: 1px solid #d5e0f0; padding: 7px; }
+.summary-table th { background: #e8f1ff; }
+.summary-table tr.score-3 td { background: #e2f6e8; }
+.summary-table tr.score-2 td,
+.summary-table tr.score-1 td { background: #fff4cc; }
+.summary-table tr.score-0 td { background: #fde4e2; }
+.summary-table td:nth-child(6) { font-weight: 700; font-size: 18px; }
+.note-label { display: block; text-align: left; margin-top: 10px; }
+
+/* ---------- แถบความคืบหน้า ---------- */
+.progress { height: 12px; max-width: 520px; margin: 12px auto 0; background: #fff; border-radius: 99px; overflow: hidden; }
+.progress div { height: 100%; width: 0; background: #34b56a; }
+
+/* ---------- แผงครู ---------- */
+.examiner-toggle {
+    position: fixed; right: 10px; bottom: 10px; margin: 0; padding: 8px 14px;
+    font-size: 13px; background: #fff; color: #687792; box-shadow: 0 2px 6px #0002;
+    z-index: 20; user-select: none; touch-action: none;
+}
+.examiner-panel {
+    position: fixed; inset: 0; z-index: 30; padding: 12px;
+    display: flex; overflow-y: auto; background: #1c274c99;
+}
+.examiner-card { width: 100%; max-width: 480px; margin: auto; padding: 16px 20px; background: #fff; border-radius: 24px; }
+.examiner-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.examiner-head button { margin: 0; padding: 8px 16px; font-size: 15px; }
+.examiner-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0; }
+.examiner-stats div { padding: 6px 2px; background: #f1f7ff; border-radius: 14px; font-size: 13px; }
+.examiner-stats b { display: block; font-size: 24px; color: #4f6fe0; }
+.wide { display: block; width: 100%; margin: 10px 0; }
+.go { background: #1f8a4c; box-shadow: 0 4px 0 #135c32; font-size: 20px; }
+.danger { background: #fff; color: #b3261e; border: 2px solid #b3261e; box-shadow: none; }
+.back { background: #ffd45c; color: #3d3000; box-shadow: 0 4px 0 #c99a14; }
+details summary { cursor: pointer; padding: 8px; font-weight: 700; color: #4f6fe0; }
+.more-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.more-grid button { margin: 0; padding: 10px; font-size: 15px; }
+.sync-status { min-height: 22px; margin: 8px 0 0; font-size: 14px; font-weight: 700; }
+.student-next { width: 100%; min-height: 54px; margin: 14px 0 0; font-size: 24px; }
+
+/* ---------- หน้าผลของนักเรียน ---------- */
+#studentScreen .panel { max-width: 640px; }
+.big { margin: 4px 0; font-size: 22px; font-weight: 700; }
+.star-total { margin: 0; font-size: 24px; }
+.star-total b { font-size: 72px; color: #e09b00; }
+.star-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 16px 0; }
+.star-grid div { padding: 8px 2px; background: #fff7d6; border-radius: 14px; font-weight: 700; }
+.star-grid span { display: block; min-height: 27px; font-size: 17px; }
+
+/* ---------- หน้าจอแคบ ---------- */
+@media (max-width: 860px) {
+    .play-area { grid-template-columns: 1fr; }
+    .target-image { max-height: 300px; }
+}
+@media (max-width: 600px) {
+    body { padding: 8px; }
+    .panel { padding: 14px; }
+    .form-grid { grid-template-columns: 1fr; }
+    .peg-label { font-size: 12px; }
+    .ball { width: 60px; height: 60px; }
+    .tall   { height: 194px; }
+    .medium { height: 134px; }
+    .short  { height: 74px; }
+}
